@@ -28,7 +28,7 @@
       font-size = 14
       background-opacity = 0.92
       background-blur-radius = 20
-      window-show-tab-bar = false
+      window-show-tab-bar = never
 
 - name: Throttle Homebrew auto-update to once a week
   ansible.builtin.lineinfile:
