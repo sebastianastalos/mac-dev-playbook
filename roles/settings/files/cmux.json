@@ -31,9 +31,7 @@
   },
 
   "sidebarAppearance": {
-    "matchTerminalBackground": false,
-    "darkModeTintColor": "#2a2a2e",
-    "tintOpacity": 0.12
+    "matchTerminalBackground": true
   },
 
   "sidebar": {
