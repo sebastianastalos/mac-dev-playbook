@@ -14,6 +14,7 @@ homebrew_casks:
   - docker
   - tailscale
   - font-jetbrains-mono-nerd-font
+  - terminal-browser
 
   - finetune
   - mos

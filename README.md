@@ -80,6 +80,7 @@ Ansible playbook to automate setting up a fresh Mac for development.
 - cmux
 - Itsycal (menu bar calendar)
 - Bloom (file manager)
+- terminal-browser (Chromium browser inside the terminal; works in herdr panes)
 
 **App Store:**
 - Amphetamine
