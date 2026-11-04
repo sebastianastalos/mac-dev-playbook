@@ -42,6 +42,8 @@ Ansible playbook to automate setting up a fresh Mac for development.
 
 **After running:**
 - **GitHub CLI** – Run `gh auth login` to authenticate, then `make run` again so the credential helper wires up.
+- **herdr SSH machine** – Saved machines aren't in the config. Add hst-docker-2 with
+  `herdr machine add sebastian@hst-docker-2 --label "󰒋 hst-docker-2"`.
 - **SSH key** – The playbook generates `~/.ssh/id_ed25519`. Copy it to any VMs with `ssh-copy-id user@host`.
 - **Sign into apps** – 1Password, Obsidian, Claude.
 - **Bloom licence** – Enter the licence key (stored in 1Password) in Bloom's settings. The key is
@@ -87,6 +89,7 @@ Ansible playbook to automate setting up a fresh Mac for development.
 
 **Other CLI tools:**
 - claude-chats (browse/delete Claude Code chat history, pinned release binary)
+- herdr (agent multiplexer, official install script) with the herdr-sidebar and herdr-bar plugins
 
 **CLI tools (Homebrew):**
 - GitHub CLI (`gh`)
@@ -111,7 +114,8 @@ Ansible playbook to automate setting up a fresh Mac for development.
 - **Shell** – Adds aliases to `~/.zshrc` for git and Docker workflows (see [ALIASES.md](docs/ALIASES.md))
 - **Claude Code** – Two-line status line (limit bars, context, cost, model, branch) and the `glow` mod (colour-coded tool rows, pixel mascot), merged into `~/.claude/settings.json`
 - **cmux** – Deploys `~/.config/cmux/cmux.json` with appearance and notification settings
-- **Ghostty** – Configures font (JetBrainsMono Nerd Font), background blur, and tab bar
+- **Ghostty** – Configures font (JetBrainsMono Nerd Font), a darker background with blur, the tab bar, and the herdr agent icon font
+- **herdr** – Deploys `~/.config/herdr/config.toml` (sidebar layout, `prefix+k` command bar) and the herdr-bar config, and installs the Herdr Agent Icons font
 
 ## Customisation
 
