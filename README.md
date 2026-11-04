@@ -90,8 +90,7 @@ Ansible playbook to automate setting up a fresh Mac for development.
 
 **Other CLI tools:**
 - claude-chats (browse/delete Claude Code chat history, pinned release binary)
-- terminal-code (`tode`, VS Code inside the terminal, official install script)
-- herdr (agent multiplexer, official install script) with the herdr-bar and herdr-radar plugins (herdr-sidebar installed but disabled)
+- herdr (agent multiplexer, official install script) with the herdr-sidebar, herdr-bar and herdr-radar plugins
 
 **CLI tools (Homebrew):**
 - GitHub CLI (`gh`)

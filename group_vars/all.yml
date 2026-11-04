@@ -86,7 +86,6 @@ claude_chats_arch: arm64  # Apple Silicon; use amd64 on Intel
 herdr_plugins:
   - id: herdr-sidebar
     source: alexarthurs/herdr-sidebar/plugins/herdr-sidebar
-    enabled: false  # replaced by terminal-code for now
   - id: herdr-bar
     source: jeffarese/herdr-bar
   - id: hhdebb.herdr-radar

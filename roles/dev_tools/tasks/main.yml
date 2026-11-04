@@ -33,14 +33,6 @@
     _cc_url: >-
       {{ claude_chats_repo }}/releases/download/{{ claude_chats_version }}
 
-# terminal-code (tode): VS Code inside the terminal. The script verifies its
-# download's sha256 and installs to ~/.local; tode --upgrade updates it.
-- name: Install terminal-code
-  ansible.builtin.shell: set -o pipefail && curl -fsSL https://tode.sh/install | bash
-  args:
-    creates: "{{ ansible_facts['env']['HOME'] }}/.local/bin/tode"
-    executable: /bin/bash
-
 - name: Configure gh as git credential helper
   ansible.builtin.command: gh auth setup-git
   register: dev_tools_gh_setup_result
