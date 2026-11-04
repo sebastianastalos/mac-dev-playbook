@@ -32,6 +32,13 @@
     dest: "{{ ansible_facts['env']['HOME'] }}/.config/herdr/plugins/config/herdr-bar/config.json"
     mode: "0644"
 
+# follow_appearance off keeps herdr on the "terminal" theme (Ghostty colours).
+- name: Deploy herdr-radar config
+  ansible.builtin.copy:
+    src: herdr-radar.toml
+    dest: "{{ ansible_facts['env']['HOME'] }}/.config/herdr/plugins/config/hhdebb.herdr-radar/config.toml"
+    mode: "0644"
+
 - name: List installed herdr plugins
   ansible.builtin.command: "{{ ansible_facts['env']['HOME'] }}/.local/bin/herdr plugin list"
   register: herdr_plugin_list
