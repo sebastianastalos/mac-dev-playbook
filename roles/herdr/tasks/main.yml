@@ -1,81 +1,17 @@
 ---
-# herdr (agent multiplexer), its config, plugins and the agent icon font.
-# Installed with the official script into ~/.local/bin; herdr updates itself.
+# herdr (agent multiplexer), its config and plugins, plus the Ghostty config
+# and fonts, all from the herdr-config repo, whose installer is shared with
+# Windows and the NAS. herdr updates itself.
 
-- name: Install herdr
-  ansible.builtin.shell: set -o pipefail && curl -fsSL https://herdr.dev/install.sh | sh
-  args:
-    creates: "{{ _herdr_bin }}"
-    executable: /bin/bash
-  vars:
-    _herdr_bin: "{{ ansible_facts['env']['HOME'] }}/.local/bin/herdr"
+- name: Clone herdr-config
+  ansible.builtin.git:
+    repo: https://github.com/sebastianastalos/herdr-config.git
+    dest: "{{ herdr_config_dir }}"
+    version: main
 
-- name: Create herdr plugin config directories
-  ansible.builtin.file:
-    path: "{{ ansible_facts['env']['HOME'] }}/.config/herdr/plugins/config/{{ item }}"
-    state: directory
-    mode: "0755"
-  loop: "{{ herdr_plugins | map(attribute='id') }}"
-
-# Seed only: herdr-radar writes managed blocks into this file and keeps them
-# current, so an existing config is left alone.
-- name: Seed herdr config
-  ansible.builtin.copy:
-    src: config.toml
-    dest: "{{ ansible_facts['env']['HOME'] }}/.config/herdr/config.toml"
-    mode: "0644"
-    force: false
-
-- name: Deploy herdr-bar config
-  ansible.builtin.copy:
-    src: herdr-bar.json
-    dest: "{{ ansible_facts['env']['HOME'] }}/.config/herdr/plugins/config/herdr-bar/config.json"
-    mode: "0644"
-
-# follow_appearance off keeps herdr on the "terminal" theme (Ghostty colours).
-- name: Deploy herdr-radar config
-  ansible.builtin.copy:
-    src: herdr-radar.toml
-    dest: "{{ ansible_facts['env']['HOME'] }}/.config/herdr/plugins/config/hhdebb.herdr-radar/config.toml"
-    mode: "0644"
-
-- name: List installed herdr plugins
-  ansible.builtin.command: "{{ ansible_facts['env']['HOME'] }}/.local/bin/herdr plugin list"
-  register: herdr_plugin_list
-  changed_when: false
-  failed_when: false
-  check_mode: false
-
-- name: Install herdr plugins
-  ansible.builtin.command: >-
-    {{ ansible_facts['env']['HOME'] }}/.local/bin/herdr plugin install --yes {{ item.source }}
-  loop: "{{ herdr_plugins }}"
-  loop_control:
-    label: "{{ item.id }}"
-  when: ("- " ~ item.id ~ " (") not in (herdr_plugin_list.stdout | default(''))
-  changed_when: true
-  ignore_errors: "{{ ansible_check_mode }}"
-
-# Logos for herdr-bar's agent icons; Ghostty maps them in the settings role.
-- name: Install Herdr Agent Icons font
-  ansible.builtin.get_url:
-    url: "https://raw.githubusercontent.com/hhdebb/herdr-radar/{{ herdr_icons_font_commit }}/dist/HerdrAgentIconsMax-Regular.ttf"
-    checksum: "sha256:{{ herdr_icons_font_sha256 }}"
-    dest: "{{ ansible_facts['env']['HOME'] }}/Library/Fonts/HerdrAgentIconsMax-Regular.ttf"
-    mode: "0644"
-
-# Radar writes its sidebar, tab-bar and theme blocks on first start; this
-# covers a server that was already running when it was installed.
-- name: Apply herdr-radar config blocks
-  ansible.builtin.command: >-
-    {{ ansible_facts['env']['HOME'] }}/.local/bin/herdr plugin action invoke
-    hhdebb.herdr-radar.configure
-  changed_when: false
-  failed_when: false
-  when: not ansible_check_mode
-
-- name: Reload herdr config
-  ansible.builtin.command: "{{ ansible_facts['env']['HOME'] }}/.local/bin/herdr server reload-config"
-  changed_when: false
-  failed_when: false
+# Lines starting with "+" are the changes it made.
+- name: Apply herdr-config
+  ansible.builtin.command: "{{ herdr_config_dir }}/install.sh --terminal"
+  register: herdr_install
+  changed_when: herdr_install.stdout is search('^[+] ', multiline=True)
   when: not ansible_check_mode
