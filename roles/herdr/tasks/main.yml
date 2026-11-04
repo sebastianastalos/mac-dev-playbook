@@ -17,11 +17,14 @@
     mode: "0755"
   loop: "{{ herdr_plugins | map(attribute='id') }}"
 
-- name: Deploy herdr config
+# Seed only: herdr-radar writes managed blocks into this file and keeps them
+# current, so an existing config is left alone.
+- name: Seed herdr config
   ansible.builtin.copy:
     src: config.toml
     dest: "{{ ansible_facts['env']['HOME'] }}/.config/herdr/config.toml"
     mode: "0644"
+    force: false
 
 - name: Deploy herdr-bar config
   ansible.builtin.copy:
@@ -53,6 +56,16 @@
     checksum: "sha256:{{ herdr_icons_font_sha256 }}"
     dest: "{{ ansible_facts['env']['HOME'] }}/Library/Fonts/HerdrAgentIconsMax-Regular.ttf"
     mode: "0644"
+
+# Radar writes its sidebar, tab-bar and theme blocks on first start; this
+# covers a server that was already running when it was installed.
+- name: Apply herdr-radar config blocks
+  ansible.builtin.command: >-
+    {{ ansible_facts['env']['HOME'] }}/.local/bin/herdr plugin action invoke
+    hhdebb.herdr-radar.configure
+  changed_when: false
+  failed_when: false
+  when: not ansible_check_mode
 
 - name: Reload herdr config
   ansible.builtin.command: "{{ ansible_facts['env']['HOME'] }}/.local/bin/herdr server reload-config"

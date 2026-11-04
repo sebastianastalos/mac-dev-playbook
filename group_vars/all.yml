@@ -87,6 +87,8 @@ herdr_plugins:
     source: alexarthurs/herdr-sidebar/plugins/herdr-sidebar
   - id: herdr-bar
     source: jeffarese/herdr-bar
+  - id: hhdebb.herdr-radar
+    source: hhdebb/herdr-radar
 
 # Herdr Agent Icons font (agent logos in herdr-bar). Pinned; bump deliberately.
 herdr_icons_font_commit: "5becdc7d62f01539027572dcf529829b1a658c91"

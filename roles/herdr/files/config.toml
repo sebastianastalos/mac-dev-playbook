@@ -5,17 +5,13 @@ name = "terminal"
 auto_switch = false
 
 [[keys.command]]
-key = "prefix+k"
+key = "prefix+/"
 type = "plugin_action"
 command = "herdr-bar.open"
 description = "command bar"
 
 [ui]
+
 sidebar_width = 36
 sidebar_max_width = 48
 
-[ui.sidebar.agents]
-rows = [
-  ["state_icon", { token = "tab", bold = true }],
-  [{ token = "machine", rules = [{ contains = "docker2", fg = "#56b6c2", bold = true }] }, { token = "workspace", dim = true }, { token = "agent", dim = true }],
-]
