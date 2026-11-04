@@ -90,7 +90,8 @@ Ansible playbook to automate setting up a fresh Mac for development.
 
 **Other CLI tools:**
 - claude-chats (browse/delete Claude Code chat history, pinned release binary)
-- herdr (agent multiplexer, official install script) with the herdr-sidebar, herdr-bar and herdr-radar plugins
+- terminal-code (`tode`, VS Code inside the terminal, official install script)
+- herdr (agent multiplexer, official install script) with the herdr-bar and herdr-radar plugins (herdr-sidebar installed but disabled)
 
 **CLI tools (Homebrew):**
 - GitHub CLI (`gh`)
@@ -115,8 +116,8 @@ Ansible playbook to automate setting up a fresh Mac for development.
 - **Shell** – Adds aliases to `~/.zshrc` for git and Docker workflows (see [ALIASES.md](docs/ALIASES.md))
 - **Claude Code** – Two-line status line (limit bars, context, cost, model, branch) and the `glow` mod (colour-coded tool rows, pixel mascot), merged into `~/.claude/settings.json`
 - **cmux** – Deploys `~/.config/cmux/cmux.json` with appearance and notification settings
-- **Ghostty** – Configures font (JetBrainsMono Nerd Font), a darker background with blur, the tab bar, and the herdr agent icon font
-- **herdr** – Seeds `~/.config/herdr/config.toml` (sidebar width, `prefix+/` command bar) on a fresh Mac only, since herdr-radar manages its sidebar, tab-bar and theme blocks; deploys the herdr-bar config and installs the Herdr Agent Icons font
+- **Ghostty** – Configures font (JetBrainsMono Nerd Font), a darker background with blur, and the tab bar
+- **herdr** – Seeds `~/.config/herdr/config.toml` (sidebar width, `prefix+/` command bar) on a fresh Mac only, since herdr-radar manages its sidebar, tab-bar and theme blocks; deploys the herdr-bar and herdr-radar configs. herdr-radar installs the agent icon font and maps it in Ghostty itself
 
 ## Customisation
 

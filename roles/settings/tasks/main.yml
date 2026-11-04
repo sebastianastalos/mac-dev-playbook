@@ -30,7 +30,6 @@
       background-opacity = 0.92
       background-blur-radius = 20
       window-show-tab-bar = never
-      font-codepoint-map = U+E1A0-U+E1B7=Herdr Agent Icons Max
 
 - name: Throttle Homebrew auto-update to once a week
   ansible.builtin.lineinfile:

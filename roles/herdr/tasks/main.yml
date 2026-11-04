@@ -56,13 +56,15 @@
   changed_when: true
   ignore_errors: "{{ ansible_check_mode }}"
 
-# Logos for herdr-bar's agent icons; Ghostty maps them in the settings role.
-- name: Install Herdr Agent Icons font
-  ansible.builtin.get_url:
-    url: "https://raw.githubusercontent.com/hhdebb/herdr-radar/{{ herdr_icons_font_commit }}/dist/HerdrAgentIconsMax-Regular.ttf"
-    checksum: "sha256:{{ herdr_icons_font_sha256 }}"
-    dest: "{{ ansible_facts['env']['HOME'] }}/Library/Fonts/HerdrAgentIconsMax-Regular.ttf"
-    mode: "0644"
+- name: Disable herdr plugins kept installed but off
+  ansible.builtin.command: >-
+    {{ ansible_facts['env']['HOME'] }}/.local/bin/herdr plugin disable {{ item.id }}
+  loop: "{{ herdr_plugins | selectattr('enabled', 'defined') | rejectattr('enabled') }}"
+  loop_control:
+    label: "{{ item.id }}"
+  when: ("- " ~ item.id ~ " (") not in (herdr_plugin_list.stdout | default('')) or (item.id ~ ") enabled") in (herdr_plugin_list.stdout | default(''))
+  changed_when: true
+  ignore_errors: "{{ ansible_check_mode }}"
 
 # Radar writes its sidebar, tab-bar and theme blocks on first start; this
 # covers a server that was already running when it was installed.

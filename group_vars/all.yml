@@ -86,14 +86,11 @@ claude_chats_arch: arm64  # Apple Silicon; use amd64 on Intel
 herdr_plugins:
   - id: herdr-sidebar
     source: alexarthurs/herdr-sidebar/plugins/herdr-sidebar
+    enabled: false  # replaced by terminal-code for now
   - id: herdr-bar
     source: jeffarese/herdr-bar
   - id: hhdebb.herdr-radar
     source: hhdebb/herdr-radar
-
-# Herdr Agent Icons font (agent logos in herdr-bar). Pinned; bump deliberately.
-herdr_icons_font_commit: "5becdc7d62f01539027572dcf529829b1a658c91"
-herdr_icons_font_sha256: "1b8199496b223d0761fc3a49d5b2510bda38deab82cb3758bf3980495bf05272"
 
 # Claude Code mods in roles/claude_code/files/mods, loaded in every session
 claude_code_mods:
