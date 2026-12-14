@@ -18,7 +18,6 @@ homebrew_casks:
 
   - finetune
   - mos
-  - stats
   - itsycal
   - bloom
   - 1password-cli
@@ -150,8 +149,6 @@ login_items:
     path: /Applications/Bloom.app
   - name: Amphetamine
     path: /Applications/Amphetamine.app
-  - name: Stats
-    path: /Applications/Stats.app
 
   - name: FineTune
     path: /Applications/FineTune.app
