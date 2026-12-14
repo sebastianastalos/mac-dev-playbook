@@ -39,11 +39,10 @@ Ansible playbook to automate setting up a fresh Mac for development.
 **Before running:**
 - **Mac App Store** – Sign in first. Amphetamine is installed via the App Store.
 - **Quit Safari** – Safari rewrites its own prefs on exit, so the Safari tasks only stick if it's closed.
+- **Rex** – Install the Rex terminal from https://www.superlogical.com/rex (not in Homebrew) so it can be pinned to the Dock.
 
 **After running:**
 - **GitHub CLI** – Run `gh auth login` to authenticate, then `make run` again so the credential helper wires up.
-- **herdr SSH machine** – Saved machines aren't in the config. Add hst-docker-2 with
-  `herdr machine add sebastian@hst-docker-2 --label "󰒋 hst-docker-2"`.
 - **SSH key** – The playbook generates `~/.ssh/id_ed25519`. Copy it to any VMs with `ssh-copy-id user@host`.
 - **Sign into apps** – 1Password, Obsidian, Claude.
 - **Bloom licence** – Enter the licence key (stored in 1Password) in Bloom's settings. The key is
@@ -77,20 +76,15 @@ Ansible playbook to automate setting up a fresh Mac for development.
 - Visual Studio Code
 - Docker
 - Tailscale
-- cmux
 - Itsycal (menu bar calendar)
 - Bloom (file manager)
-- terminal-browser (Chromium browser inside the terminal; works in herdr panes)
+- terminal-browser (Chromium browser inside the terminal)
 
 **App Store:**
 - Amphetamine
 - 1Password for Safari (Safari extension)
 - Wipr (Safari content blocker)
 - Colorful Folder (folder icon customiser)
-
-**Other CLI tools:**
-- claude-chats (browse/delete Claude Code chat history, pinned release binary)
-- herdr (agent multiplexer, official install script) with the herdr-sidebar, herdr-bar and herdr-radar plugins
 
 **CLI tools (Homebrew):**
 - GitHub CLI (`gh`)
@@ -110,13 +104,10 @@ Ansible playbook to automate setting up a fresh Mac for development.
 - **Safari** – Turns off auto-correct, and turns off contacts autofill so the iCloud "Hide My Email" suggestion stops appearing in email fields
 - **AutoFill** – Keeps the system-wide AutoFill switch on for 1Password's native macOS AutoFill; provider selection is a manual step (below)
 - **Git** – User identity, default branch (`main`), `pull.rebase`, global `.gitignore`
-- **Dock** – Pins apps in order: Obsidian, VS Code, Claude, 1Password, cmux
+- **Dock** – Pins apps in order: Obsidian, VS Code, Claude, 1Password, Rex
 - **SSH** – Generates an `ed25519` keypair if one doesn't exist, and points `ssh` at the 1Password SSH agent via `IdentityAgent` in `~/.ssh/config` plus `SSH_AUTH_SOCK` in `~/.zshrc`
 - **Shell** – Adds aliases to `~/.zshrc` for git and Docker workflows (see [ALIASES.md](docs/ALIASES.md))
 - **Claude Code** – Two-line status line (limit bars, context, cost, model, branch) and the `glow` mod (colour-coded tool rows, pixel mascot), merged into `~/.claude/settings.json`
-- **cmux** – Deploys `~/.config/cmux/cmux.json` with appearance and notification settings
-- **Ghostty** – Configures font (JetBrainsMono Nerd Font), a darker background with blur, and the tab bar
-- **herdr** – Seeds `~/.config/herdr/config.toml` (sidebar width, `prefix+/` command bar) on a fresh Mac only, since herdr-radar manages its sidebar, tab-bar and theme blocks; deploys the herdr-bar and herdr-radar configs. herdr-radar installs the agent icon font and maps it in Ghostty itself
 
 ## Customisation
 

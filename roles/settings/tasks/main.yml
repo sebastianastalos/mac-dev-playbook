@@ -1,35 +1,3 @@
----
-- name: Create cmux config directory
-  ansible.builtin.file:
-    path: "{{ ansible_facts['env']['HOME'] }}/.config/cmux"
-    state: directory
-    mode: "0755"
-
-- name: Deploy cmux config
-  ansible.builtin.copy:
-    src: cmux.json
-    dest: "{{ ansible_facts['env']['HOME'] }}/.config/cmux/cmux.json"
-    mode: "0644"
-
-- name: Create Ghostty config directory
-  ansible.builtin.file:
-    path: "{{ ansible_facts['env']['HOME'] }}/.config/ghostty"
-    state: directory
-    mode: "0755"
-
-- name: Configure Ghostty
-  ansible.builtin.blockinfile:
-    path: "{{ ansible_facts['env']['HOME'] }}/.config/ghostty/config"
-    marker: "# {mark} ANSIBLE MANAGED"
-    create: true
-    mode: "0644"
-    block: |
-      font-family = JetBrainsMono Nerd Font
-      font-size = 14
-      background = #121418
-      background-opacity = 0.92
-      background-blur-radius = 20
-      window-show-tab-bar = never
 
 - name: Throttle Homebrew auto-update to once a week
   ansible.builtin.lineinfile:
@@ -37,23 +5,6 @@
     line: "export HOMEBREW_AUTO_UPDATE_SECS=604800"
     create: true
     mode: "0644"
-
-- name: Add cmux branch status hook
-  ansible.builtin.blockinfile:
-    path: "{{ ansible_facts['env']['HOME'] }}/.zshrc"
-    marker: "# {mark} ANSIBLE MANAGED CMUX HOOKS"
-    block: |
-      _cmux_update_branch() {
-        if command -v cmux &>/dev/null && git rev-parse --git-dir &>/dev/null 2>&1; then
-          local branch=$(git branch --show-current 2>/dev/null)
-          if [[ -n "$branch" ]]; then
-            cmux set-status branch "$branch" --icon "arrow.triangle.branch" 2>/dev/null
-          else
-            cmux clear-status branch 2>/dev/null
-          fi
-        fi
-      }
-      precmd_functions+=(_cmux_update_branch)
 
 - name: Add shell aliases
   ansible.builtin.blockinfile:

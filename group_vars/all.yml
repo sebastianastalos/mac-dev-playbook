@@ -1,7 +1,6 @@
 ---
 # Homebrew taps (needed before cask installs)
 homebrew_taps:
-  - manaflow-ai/cmux
   - hashicorp/tap
 
 # Homebrew casks (GUI apps)
@@ -10,7 +9,6 @@ homebrew_casks:
   - 1password
   - claude
   - visual-studio-code
-  - cmux
   - docker
   - tailscale
   - font-jetbrains-mono-nerd-font
@@ -75,21 +73,6 @@ vscode_extensions:
   - vscode-icons-team.vscode-icons
   - wayou.vscode-todo-highlight
 
-# claude-chats – browse and delete Claude Code chat history. Not in Homebrew,
-# so the release binary is fetched directly. Pinned; bump deliberately.
-claude_chats_version: "v0.3.8"
-claude_chats_repo: "https://github.com/ataleckij/claude-chats-delete"
-claude_chats_arch: arm64  # Apple Silicon; use amd64 on Intel
-
-# herdr plugins, installed from GitHub by `herdr plugin install`
-herdr_plugins:
-  - id: herdr-sidebar
-    source: alexarthurs/herdr-sidebar/plugins/herdr-sidebar
-  - id: herdr-bar
-    source: jeffarese/herdr-bar
-  - id: hhdebb.herdr-radar
-    source: hhdebb/herdr-radar
-
 # Claude Code mods in roles/claude_code/files/mods, loaded in every session
 claude_code_mods:
   - glow
@@ -101,17 +84,7 @@ npm_global_packages:
 # Agent skills, installed globally by the `skills` CLI into ~/.agents/skills
 # and symlinked into ~/.claude/skills. `provides` is a sentinel list used to
 # skip the install when those skills are already in ~/.agents/.skill-lock.json.
-agent_skill_packages:
-  - package: manaflow-ai/cmux
-    provides:
-      - cmux
-      - cmux-browser
-      - cmux-workspace
-  - package: manaflow-ai/cmux-skills
-    provides:
-      - cmux-cli
-      - cmux-config
-      - cmux-ref
+agent_skill_packages: []
 
 # Run `skills update` on every playbook run to pull newer skill versions
 agent_skills_update: false
@@ -180,8 +153,8 @@ dock_items:
 
   - name: Firefox
     path: /Applications/Firefox.app
-  - name: cmux
-    path: /Applications/cmux.app
+  - name: Rex
+    path: /Applications/Rex.app
   - name: 1Password
     path: /Applications/1Password.app
   - name: Obsidian
