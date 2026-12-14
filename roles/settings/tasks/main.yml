@@ -1,4 +1,4 @@
-
+---
 - name: Throttle Homebrew auto-update to once a week
   ansible.builtin.lineinfile:
     path: "{{ ansible_facts['env']['HOME'] }}/.zshrc"
